@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, user-scalable=yes">
+<meta name="theme-color" content="#f8f9fb">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>陈嘉男 — 人力资源管理专家 · 执行副总</title>
+<style>
+  /* ═══════════ CSS VARIABLES ═══════════ */
+  :root {
+    --bg: #f8f9fb;
+    --bg-alt: #f1f3f6;
+    --card: #ffffff;
+    --card-hover: #fcfcfd;
+    --text: #1a1a2e;
+    --text2: #4a4a6a;
+    --text3: #9090a8;
+    --border: #e4e5ec;
+    --accent: #2563eb;
+    --accent-dark: #1d4ed8;
+    --ring: #dbeafe;
+    --ring-strong: #93c5fd;
+    --green: #16a34a;
+    --green-bg: #ecfdf5;
+    --red-bg: #fef2f2;
+    --amber-bg: #fffbeb;
+    --tag-bg: #eef2ff;
+    --tag-text: #3730a3;
+    --shadow: 0 1px 3px rgba(0,0,0,0.04), 0 1px 2px rgba(0,0,0,0.06);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.06), 0 2px 4px rgba(0,0,0,0.04);
+    --shadow-lg: 0 8px 24px rgba(0,0,0,0.08);
+    --nav-bg: rgba(248, 249, 251, 0.85);
+    --skill-tag-bg: #f8f9fb;
+    --skill-tag-border: #e4e5ec;
+    --bar-track: #f1f5f9;
+    --before-bar: #e2e8f0;
+  }
+
+  [data-theme="dark"] {
+    --bg: #0f1117;
+    --bg-alt: #161822;
+    --card: #1a1d2b;
+    --card-hover: #1e2132;
+    --text: #e8e8f0;
+    --text2: #a0a4b8;
+    --text3: #6b6f85;
+    --border: #2a2d3a;
+    --accent: #5b8af7;
+    --accent-dark: #4b7aeb;
+    --ring: #1e2d54;
+    --ring-strong: #2d3f6a;
+    --tag-bg: #1e2d54;
+    --tag-text: #8bb4f8;
+    --shadow: 0 1px 3px rgba(0,0,0,0.2);
+    --shadow-md: 0 4px 12px rgba(0,0,0,0.25);
+    --shadow-lg: 0 8px 24px rgba(0,0,0,0.35);
+    --nav-bg: rgba(15, 17, 23, 0.88);
+    --skill-tag-bg: #1a1d2b;
+    --skill-tag-border: #2a2d3a;
+    --bar-track: #232636;
+    --before-bar: #3a3d4e;
+  }
+
+  /* ── BASE ── */
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", "Noto Sans SC", sans-serif;
+    background: var(--bg); color: var(--text); line-height: 1.7;
+    -webkit-font-smoothing: antialiased; -webkit-tap-highlight-color: transparent;
+    transition: background 0.35s ease, color 0.35s ease;
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+
+  /* ── SCROLLBAR ── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  /* ═══════════ NAV ═══════════ */
+  .nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--nav-bg); backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 max(24px, env(safe-area-inset-left));
+    height: 58px;
+    display: flex; align-items: center; justify-content: space-between;
+    transition: background 0.35s ease, border-color 0.35s ease;
+  }
+  .nav .logo { font-weight: 700; font-size: 1.05rem; color: var(--text); letter-spacing: -0.3px; }
+  .nav .links { display: flex; gap: 28px; list-style: none; }
+  .nav .links a { text-decoration: none; color: var(--text2); font-size: 0.85rem; font-weight: 500; transition: color 0.2s; }
+  .nav .links a:hover { color: var(--accent); }
+  .nav .resume-btn { background: var(--accent); color: #fff; border: none; padding: 7px 18px; border-radius: 8px; font-size: 0.82rem; font-weight: 600; cursor: pointer; text-decoration: none; transition: background 0.2s; white-space: nowrap; }
+  .nav .resume-btn:hover { background: var(--accent-dark); }
+
+  /* ── DARK TOGGLE ── */
+  .theme-toggle {
+    background: var(--card); border: 1px solid var(--border);
+    width: 38px; height: 38px; border-radius: 10px; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+    transition: all 0.25s; position: relative; overflow: hidden;
+    flex-shrink: 0;
+  }
+  .theme-toggle:hover { border-color: var(--accent); box-shadow: var(--shadow); }
+  .theme-toggle .icon-wrap { position: relative; width: 20px; height: 20px; }
+  .theme-toggle .icon-sun, .theme-toggle .icon-moon {
+    position: absolute; inset: 0; display: flex; align-items: center; justify-content: center;
+    transition: transform 0.4s cubic-bezier(0.68, -0.55, 0.27, 1.55), opacity 0.3s;
+  }
+  [data-theme="light"] .theme-toggle .icon-moon { transform: rotate(180deg) scale(0); opacity: 0; }
+  [data-theme="dark"]  .theme-toggle .icon-sun  { transform: rotate(-180deg) scale(0); opacity: 0; }
+
+  .nav-right { display: flex; align-items: center; gap: 12px; }
+
+  /* ── MOBILE BOTTOM NAV ── */
+  .mobile-nav {
+    display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 100;
+    background: var(--nav-bg); backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    border-top: 1px solid var(--border);
+    padding: 8px 16px calc(8px + env(safe-area-inset-bottom, 0px));
+    justify-content: space-around; align-items: center;
+    transition: background 0.35s ease, border-color 0.35s ease;
+  }
+  .mobile-nav a {
+    display: flex; flex-direction: column; align-items: center; gap: 3px;
+    text-decoration: none; font-size: 0.66rem; font-weight: 600; color: var(--text3);
+    padding: 6px 10px; border-radius: 8px; transition: all 0.2s; min-width: 48px;
+  }
+  .mobile-nav a.active, .mobile-nav a:active { color: var(--accent); background: var(--ring); }
+  .mobile-nav a .nav-icon { font-size: 1.3rem; line-height: 1; }
+
+  /* ═══════════ SECTIONS ═══════════ */
+  section { padding: 100px 24px; max-width: 920px; margin: 0 auto; }
+  section:first-of-type { padding-top: 150px; }
+  .sec-label {
+    display: inline-flex; align-items: center; gap: 8px;
+    font-size: 0.78rem; font-weight: 700; text-transform: uppercase;
+    letter-spacing: 1.5px; color: var(--accent); margin-bottom: 6px;
+  }
+  .sec-label::after { content: ''; height: 1px; width: 28px; background: var(--accent); opacity: 0.4; }
+  .sec-title {
+    font-size: 2rem; font-weight: 800; letter-spacing: -0.6px; line-height: 1.3;
+    margin-bottom: 40px; color: var(--text);
+  }
+
+  /* ═══════════ HERO ═══════════ */
+  .hero-wrap { display: flex; flex-direction: column; gap: 10px; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 7px;
+    background: var(--tag-bg); color: var(--tag-text);
+    padding: 6px 16px; border-radius: 24px;
+    font-size: 0.82rem; font-weight: 600; width: fit-content;
+    border: 1px solid var(--ring-strong);
+  }
+  .hero-badge .live-dot { width: 8px; height: 8px; background: #22c55e; border-radius: 50%; animation: pulse 2s infinite; }
+  @keyframes pulse { 0%,100% { opacity:1; } 50% { opacity:0.4; } }
+  .hero-name { font-size: 3.2rem; font-weight: 900; letter-spacing: -1.2px; line-height: 1.1; }
+  .hero-name em { font-style: normal; color: var(--accent); }
+  .hero-tagline { font-size: 1.15rem; color: var(--text2); max-width: 580px; margin: 4px 0 20px; }
+  .hero-numbers { display: flex; flex-wrap: wrap; gap: 14px; margin: 12px 0 28px; }
+  .hero-num-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 16px 22px; min-width: 120px; flex: 1;
+    box-shadow: var(--shadow); transition: all 0.3s; cursor: default;
+  }
+  .hero-num-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-md); border-color: var(--accent); }
+  .hero-num-card .big { font-size: 2.2rem; font-weight: 900; color: var(--accent); line-height: 1; }
+  .hero-num-card .big.dark { color: var(--text); }
+  .hero-num-card .label { font-size: 0.78rem; color: var(--text3); margin-top: 4px; }
+  .hero-meta { display: flex; flex-wrap: wrap; gap: 16px; font-size: 0.86rem; color: var(--text3); }
+  .hero-meta span { display: flex; align-items: center; gap: 5px; }
+
+  /* ═══════════ SELF EVAL ═══════════ */
+  .eval-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .eval-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 26px 28px; box-shadow: var(--shadow);
+    transition: all 0.25s;
+  }
+  .eval-card:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); border-color: var(--accent); }
+  .eval-card .icon { font-size: 1.5rem; margin-bottom: 8px; display: block; }
+  .eval-card h3 { font-size: 0.93rem; font-weight: 700; margin-bottom: 8px; color: var(--text); }
+  .eval-card li { font-size: 0.84rem; color: var(--text2); line-height: 1.9; }
+  .eval-card ul { padding-left: 16px; }
+
+  /* ═══════════ EXPERIENCE ═══════════ */
+  .exp-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 30px 32px; margin-bottom: 20px;
+    box-shadow: var(--shadow); transition: all 0.25s;
+  }
+  .exp-card:hover { box-shadow: var(--shadow-md); border-color: var(--accent); }
+  .exp-header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-start; gap: 12px; margin-bottom: 16px; }
+  .exp-header .left .company { font-size: 1.2rem; font-weight: 800; }
+  .exp-header .left .role-dept { font-size: 0.88rem; color: var(--text2); margin-top: 2px; }
+  .exp-header .right .date { font-size: 0.82rem; font-weight: 700; color: var(--accent); background: var(--ring); padding: 4px 12px; border-radius: 6px; display: inline-block; }
+
+  /* ── BEFORE→AFTER BARS ── */
+  .metric-row { display: flex; flex-wrap: wrap; gap: 16px; margin: 16px 0 18px; }
+  .metric-bar-wrap { flex: 1; min-width: 200px; }
+  .metric-bar-wrap .label { font-size: 0.76rem; font-weight: 700; color: var(--text3); margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .metric-bar-wrap .bar-track { height: 10px; background: var(--bar-track); border-radius: 5px; display: flex; overflow: hidden; }
+  .metric-bar-wrap .bar-fill { height: 100%; border-radius: 5px; transition: width 1.5s cubic-bezier(0.22, 1, 0.36, 1); }
+  .metric-bar-wrap .bar-fill.before { background: var(--before-bar); width: 0%; }
+  .metric-bar-wrap .bar-fill.after { background: var(--accent); width: 0%; }
+  .metric-bar-wrap .values { display: flex; justify-content: space-between; font-size: 0.78rem; margin-top: 3px; }
+  .metric-bar-wrap .values .old { color: var(--text3); }
+  .metric-bar-wrap .values .new { color: var(--accent); font-weight: 700; }
+  .metric-bar-wrap.in-view .bar-fill.before[style] { }
+  .metric-bar-wrap.in-view .bar-fill.after[style] { }
+
+  .exp-highlights { padding-left: 18px; }
+  .exp-highlights li { font-size: 0.85rem; color: var(--text2); line-height: 2; }
+  .exp-highlights li::marker { color: var(--accent); }
+
+  /* ── STORY CHIPS ── */
+  .story-chip {
+    display: inline-flex; align-items: center; gap: 4px;
+    font-size: 0.73rem; font-weight: 700; padding: 2px 8px; border-radius: 4px;
+    margin-right: 3px; letter-spacing: 0.2px; vertical-align: middle;
+  }
+  .story-chip.challenge { background: var(--red-bg); color: #991b1b; }
+  .story-chip.action    { background: var(--amber-bg); color: #92400e; }
+  .story-chip.result    { background: var(--green-bg); color: #065f46; }
+
+  /* ═══════════ SKILLS TOOLKIT ═══════════ */
+  .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 14px; }
+  .skill-block {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 22px 24px;
+    box-shadow: var(--shadow); transition: all 0.25s;
+  }
+  .skill-block:hover { box-shadow: var(--shadow-md); transform: translateY(-2px); border-color: var(--accent); }
+  .skill-block .skill-icon { font-size: 1.4rem; margin-bottom: 6px; display: block; }
+  .skill-block h4 { font-size: 0.9rem; font-weight: 700; margin-bottom: 10px; color: var(--text); }
+  .skill-block .skill-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+  .skill-block .skill-tags span {
+    background: var(--skill-tag-bg); color: var(--text2); font-size: 0.76rem;
+    padding: 4px 10px; border-radius: 6px; border: 1px solid var(--skill-tag-border);
+    font-weight: 500; transition: all 0.15s;
+  }
+  .skill-block .skill-tags span:hover { border-color: var(--accent); color: var(--accent); background: var(--card); }
+
+  /* ═══════════ COMPETENCIES CLOUD ═══════════ */
+  .comp-cloud { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; }
+  .comp-pill {
+    background: var(--card); border: 1px solid var(--border);
+    padding: 10px 22px; border-radius: 28px;
+    font-size: 0.88rem; font-weight: 600; color: var(--text);
+    box-shadow: var(--shadow); transition: all 0.2s; cursor: default;
+  }
+  .comp-pill:hover { border-color: var(--accent); color: var(--accent); box-shadow: var(--shadow-md); transform: translateY(-2px); }
+
+  /* ═══════════ CONTACT ═══════════ */
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .contact-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; padding: 28px 30px;
+    box-shadow: var(--shadow); transition: all 0.25s;
+  }
+  .contact-card:hover { box-shadow: var(--shadow-md); }
+  .contact-card.full { grid-column: 1 / -1; }
+  .contact-card h4 { font-size: 0.93rem; font-weight: 700; margin-bottom: 14px; }
+  .contact-row { display: flex; flex-wrap: wrap; gap: 20px; }
+  .contact-item .k { font-size: 0.73rem; font-weight: 700; color: var(--text3); text-transform: uppercase; letter-spacing: 0.5px; margin-bottom: 2px; }
+  .contact-item .v { font-size: 0.93rem; font-weight: 600; color: var(--text); }
+  .contact-item .v a { color: var(--accent); text-decoration: none; }
+  .qr-img-wrap { display: flex; align-items: flex-start; gap: 14px; }
+  .qr-img-wrap img { width: 100px; height: 100px; border-radius: 10px; border: 1px solid var(--border); }
+  .qr-hint { font-size: 0.82rem; color: var(--text3); line-height: 1.8; }
+
+  /* ═══════════ FOOTER ═══════════ */
+  footer { text-align: center; padding: 44px 24px; color: var(--text3); font-size: 0.85rem; border-top: 1px solid var(--border); max-width: 920px; margin: 0 auto; }
+
+  /* ═══════════ ANIMATIONS ═══════════ */
+  .reveal { animation: reveal 0.7s ease-out both; }
+  @keyframes reveal { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+  .reveal:nth-child(2) { animation-delay: 0.1s; }
+  .reveal:nth-child(3) { animation-delay: 0.2s; }
+  .reveal:nth-child(4) { animation-delay: 0.3s; }
+  .reveal:nth-child(5) { animation-delay: 0.4s; }
+  .reveal:nth-child(6) { animation-delay: 0.5s; }
+  .reveal:nth-child(7) { animation-delay: 0.6s; }
+  .reveal:nth-child(8) { animation-delay: 0.7s; }
+
+  /* ═══════════ MOBILE RESPONSIVE ═══════════ */
+  @media (max-width: 768px) {
+    .nav .links, .nav .resume-btn { display: none; }
+    .nav { padding: 0 16px; height: 54px; }
+    .nav .logo { font-size: 0.95rem; }
+    .mobile-nav { display: flex; }
+
+    section { padding: 72px 16px; }
+    section:first-of-type { padding-top: 110px; }
+
+    .hero-name { font-size: 2.4rem; }
+    .hero-num-card { min-width: 100px; padding: 14px 16px; }
+    .hero-num-card .big { font-size: 1.8rem; }
+    .hero-tagline { font-size: 1rem; }
+    .hero-numbers { gap: 10px; }
+
+    .sec-title { font-size: 1.6rem; margin-bottom: 28px; }
+
+    .eval-grid { grid-template-columns: 1fr; gap: 12px; }
+    .eval-card { padding: 20px 22px; }
+
+    .exp-card { padding: 22px 20px; margin-bottom: 14px; }
+    .metric-row { gap: 10px; }
+    .metric-bar-wrap { min-width: 140px; }
+
+    .skills-grid { grid-template-columns: 1fr; gap: 10px; }
+    .skill-block { padding: 18px 20px; }
+
+    .comp-pill { padding: 8px 16px; font-size: 0.8rem; }
+
+    .contact-grid { grid-template-columns: 1fr; }
+    .contact-card { padding: 22px 20px; }
+
+    .theme-toggle { width: 34px; height: 34px; border-radius: 8px; }
+
+    /* touch feedback */
+    .exp-card:active, .eval-card:active, .skill-block:active, .contact-card:active,
+    .hero-num-card:active, .comp-pill:active {
+      transform: scale(0.985); transition: transform 0.1s;
+    }
+  }
+
+  @media (max-width: 380px) {
+    .hero-name { font-size: 1.9rem; }
+    .hero-num-card .big { font-size: 1.5rem; }
+    .hero-num-card { min-width: 80px; padding: 12px 14px; }
+    .hero-numbers { gap: 8px; }
+    .metric-bar-wrap { min-width: 120px; }
+  }
+
+  /* ═══════════ LARGE SCREEN ═══════════ */
+  @media (min-width: 1400px) {
+    section { max-width: 1000px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════ DESKTOP NAV ═══════════ -->
+<nav class="nav" id="topNav">
+  <div class="logo">陈嘉男</div>
+  <div class="nav-right">
+    <ul class="links">
+      <li><a href="#about">关于</a></li>
+      <li><a href="#experience">经历</a></li>
+      <li><a href="#skills">技能</a></li>
+      <li><a href="#competencies">能力</a></li>
+      <li><a href="#contact">联系</a></li>
+    </ul>
+    <button class="theme-toggle" id="themeToggle" aria-label="切换暗色模式" title="切换深色/浅色模式">
+      <span class="icon-wrap">
+        <span class="icon-sun">☀️</span>
+        <span class="icon-moon">🌙</span>
+      </span>
+    </button>
+  </div>
+</nav>
+
+<!-- ═══════════ MOBILE BOTTOM NAV ═══════════ -->
+<nav class="mobile-nav" id="mobileNav">
+  <a href="#about" class="active"><span class="nav-icon">👤</span>关于</a>
+  <a href="#experience"><span class="nav-icon">💼</span>经历</a>
+  <a href="#skills"><span class="nav-icon">🛠️</span>技能</a>
+  <a href="#contact"><span class="nav-icon">📬</span>联系</a>
+</nav>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section id="hero">
+  <div class="hero-wrap reveal">
+    <div class="hero-badge"><span class="live-dot"></span> 开放机会 — 执行副总 / HRD</div>
+    <h1 class="hero-name">陈嘉男<em>。</em></h1>
+    <p class="hero-tagline">
+      从0到1搭建体系，从1到N驱动增长。<br>用人力资源撬动经营结果。
+    </p>
+    <div class="hero-numbers">
+      <div class="hero-num-card reveal"><div class="big">10<small style="font-size:0.42em;font-weight:700;">年+</small></div><div class="label">人力资源管理</div></div>
+      <div class="hero-num-card reveal"><div class="big dark">4000<small style="font-size:0.42em;font-weight:700;">万+</small></div><div class="label">年营收增长带动</div></div>
+      <div class="hero-num-card reveal"><div class="big">4×</div><div class="label">业务体量翻倍</div></div>
+      <div class="hero-num-card reveal"><div class="big">100<small style="font-size:0.42em;font-weight:700;">+</small></div><div class="label">团队规模管理</div></div>
+    </div>
+    <div class="hero-meta">
+      <span>📍 郑州 · 可异地</span>
+      <span>🎓 河南财经政法大学</span>
+      <span>🏢 现任健衡康复医疗执行副总</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ ABOUT ═══════════ -->
+<section id="about">
+  <div class="sec-label reveal">About</div>
+  <h2 class="sec-title reveal">自我评价</h2>
+  <div class="eval-grid">
+    <div class="eval-card reveal"><span class="icon">📚</span><h3>知识体系</h3><ul><li>系统化管理知识：组织管理、人力资源、企业高级培训师</li><li>精通人力资源管理、战略整合、行政管理、商务礼仪</li><li>熟悉多行业业务运作模型、目标/计划管理、经营风险控制</li></ul></div>
+    <div class="eval-card reveal"><span class="icon">💼</span><h3>专业能力</h3><ul><li>10年+人力资源管理，其中5年HR经理经验</li><li>擅长集团管控与体系建设，企业规范化管理升级、绩效改进</li><li>从0到1体系建设 + 从1到N管理升级，参与战略规划与经营决策</li></ul></div>
+    <div class="eval-card reveal"><span class="icon">🧠</span><h3>性格特质</h3><ul><li>喜欢探索新事务，对各行业保持新鲜感</li><li>处事干练、雷厉风行、职业化素养高</li><li>成熟稳重、注重细节、善于交际</li><li>沟通能力强、执行力强、协调组织能力强</li></ul></div>
+    <div class="eval-card reveal"><span class="icon">📋</span><h3>基本概况</h3><ul><li>1990年11月 · 河南郑州 · 中共党员</li><li>河南财经政法大学 · 人力资源管理 · 本科</li><li>爱好：篮球🏀、历史📖</li></ul></div>
+  </div>
+</section>
+
+<!-- ═══════════ EXPERIENCE ═══════════ -->
+<section id="experience">
+  <div class="sec-label reveal">Experience</div>
+  <h2 class="sec-title reveal">工作经历</h2>
+
+  <!-- 健衡 -->
+  <div class="exp-card reveal">
+    <div class="exp-header"><div class="left"><div class="company">健衡康复医疗</div><div class="role-dept">执行副总 · 总经办 · 管理 100+ 人</div></div><div class="right"><div class="date">2024/06 — 至今</div></div></div>
+    <div class="metric-row">
+      <div class="metric-bar-wrap"><div class="label">产品动销率</div><div class="bar-track"><div class="bar-fill before" style="width:37%"></div></div><div class="values"><span class="old">37%</span><span class="new">→ 78%</span></div></div>
+      <div class="metric-bar-wrap"><div class="label">滞销品占比</div><div class="bar-track"><div class="bar-fill before" style="width:47%"></div></div><div class="values"><span class="old">47%</span><span class="new">→ 10%</span></div></div>
+      <div class="metric-bar-wrap"><div class="label">抖音电商 GMV</div><div class="bar-track"><div class="bar-fill after" style="width:60%"></div></div><div class="values"><span class="old">0</span><span class="new">→ 月均30万</span></div></div>
+    </div>
+    <ul class="exp-highlights">
+      <li><span class="story-chip challenge">挑战</span>公司成立初期，无制度、无系统、无标准。牵头制定年度战略目标并拆解为关键举措，从0到1构建覆盖人力、研发、供应链、运营的制度框架。</li>
+      <li><span class="story-chip action">行动</span>主导设计全新绩效管理体系与薪酬激励体系，将经营目标逐层拆解为部门与个人KPI，员工收入与公司盈利挂钩。</li>
+      <li><span class="story-chip result">结果</span>供应链优化：动销率 37%→78%，滞销品占比 47%→10%。抖音电商 0→月均30万GMV。培训业务年收入 1000万→4000万+。</li>
+    </ul>
+  </div>
+
+  <!-- 远大 -->
+  <div class="exp-card reveal">
+    <div class="exp-header"><div class="left"><div class="company">河南远大生物制药有限公司</div><div class="role-dept">人力资源经理 · 人力行政部</div></div><div class="right"><div class="date">2018/10 — 2023/12（5年+）</div></div></div>
+    <ul class="exp-highlights">
+      <li><span class="story-chip challenge">挑战</span>生物制药行业高速增长期，企业需从粗放管理向规范化转型。制定人力资源中、长期规划，构建完整HR体系。</li>
+      <li><span class="story-chip action">行动</span>搭建薪酬福利体系，建立培训组织体系，拓宽招聘渠道并提升招聘团队能力，建立员工职业生涯规划平台。</li>
+      <li><span class="story-chip result">结果</span>实现企业文化从0到1的塑造与传播，支撑企业从成长期向成熟期的顺利过渡。</li>
+    </ul>
+  </div>
+
+  <!-- 象聚 -->
+  <div class="exp-card reveal">
+    <div class="exp-header"><div class="left"><div class="company">象聚集团</div><div class="role-dept">HRBP · 人力资源部 · 支持 100 人营销中心+公共职能</div></div><div class="right"><div class="date">2016/07 — 2018/10</div></div></div>
+    <ul class="exp-highlights">
+      <li><span class="story-chip challenge">挑战</span>HRBP体系从零起步，需要与业务深入融合、建立信任、体现价值。</li>
+      <li><span class="story-chip action">行动</span>明确HRBP角色定位与画像，总结多套与业务融入的方法工具。关注业务经营数据，给出人力资源解决方案。搭建三类人群差异化培养体系。</li>
+      <li><span class="story-chip result">结果</span>协同推进营销中心从专一团队向综合性团队转型，完成人才晋升体系搭建与组织变革落地。</li>
+    </ul>
+  </div>
+
+  <!-- 长城宽带 -->
+  <div class="exp-card reveal">
+    <div class="exp-header"><div class="left"><div class="company">长城宽带网络服务有限公司 · 郑州分公司</div><div class="role-dept">人事主管 · 人力资源部</div></div><div class="right"><div class="date">2013/07 — 2016/07</div></div></div>
+    <ul class="exp-highlights">
+      <li><span class="story-chip action">行动</span>建立招聘管理制度与流程，与5所高校签订特定人才输出班，搭建乡镇招聘点，多元化招聘渠道成型。</li>
+      <li><span class="story-chip result">结果</span>企业文化体系落地，为后续快速扩张提供人力保障。</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ═══════════ SKILLS ═══════════ -->
+<section id="skills">
+  <div class="sec-label reveal">Toolkit</div>
+  <h2 class="sec-title reveal">技能包</h2>
+  <div class="skills-grid">
+    <div class="skill-block reveal"><span class="skill-icon">🏗️</span><h4>体系建设</h4><div class="skill-tags"><span>从0到1建体系</span><span>制度框架设计</span><span>SOP标准化</span><span>集团管控</span><span>管理升级1→N</span><span>流程优化</span></div></div>
+    <div class="skill-block reveal"><span class="skill-icon">📊</span><h4>绩效薪酬</h4><div class="skill-tags"><span>KPI体系设计</span><span>OKR</span><span>薪酬激励设计</span><span>绩效改进</span><span>目标拆解</span><span>利益共享机制</span></div></div>
+    <div class="skill-block reveal"><span class="skill-icon">👥</span><h4>招聘与人才发展</h4><div class="skill-tags"><span>全流程招聘</span><span>渠道建设</span><span>校企合作</span><span>人才盘点</span><span>继任计划</span><span>晋升体系</span><span>培训体系</span><span>职业生涯规划</span></div></div>
+    <div class="skill-block reveal"><span class="skill-icon">📈</span><h4>业务与经营</h4><div class="skill-tags"><span>战略规划</span><span>经营分析</span><span>供应链管理</span><span>电商搭建</span><span>渠道开拓</span><span>GMV增长</span></div></div>
+    <div class="skill-block reveal"><span class="skill-icon">🛠️</span><h4>HR系统与工具</h4><div class="skill-tags"><span>北森 HR SaaS</span><span>摩卡人事管理系统搭建</span><span>飞书</span><span>金蝶</span><span>Office 精通</span><span>WPS</span><span>钉钉</span><span>企业微信</span><span>数据分析</span></div></div>
+    <div class="skill-block reveal"><span class="skill-icon">🎯</span><h4>软技能</h4><div class="skill-tags"><span>跨部门协调</span><span>向上管理</span><span>团队领导</span><span>冲突处理</span><span>公开演讲</span><span>商务谈判</span><span>文化建设</span><span>变革管理</span></div></div>
+  </div>
+</section>
+
+<!-- ═══════════ COMPETENCIES ═══════════ -->
+<section id="competencies">
+  <div class="sec-label reveal">Competencies</div>
+  <h2 class="sec-title reveal">核心能力词云</h2>
+  <div class="comp-cloud reveal">
+    <span class="comp-pill">战略规划与落地</span><span class="comp-pill">人力资源体系建设</span><span class="comp-pill">绩效管理体系设计</span><span class="comp-pill">薪酬激励设计</span><span class="comp-pill">组织架构优化</span><span class="comp-pill">企业规范化管理</span><span class="comp-pill">供应链管理</span><span class="comp-pill">电商渠道搭建</span><span class="comp-pill">培训体系构建</span><span class="comp-pill">HRBP 体系</span><span class="comp-pill">招聘策略与执行</span><span class="comp-pill">企业文化塑造</span><span class="comp-pill">员工关系管理</span><span class="comp-pill">集团管控</span><span class="comp-pill">经营分析</span><span class="comp-pill">变革管理</span><span class="comp-pill">商务礼仪</span><span class="comp-pill">数据驱动运营</span>
+  </div>
+</section>
+
+<!-- ═══════════ CONTACT ═══════════ -->
+<section id="contact">
+  <div class="sec-label reveal">Contact</div>
+  <h2 class="sec-title reveal">联系我</h2>
+  <div class="contact-grid">
+    <div class="contact-card reveal">
+      <h4>📬 联系方式</h4>
+      <div class="contact-row">
+        <div class="contact-item"><div class="k">手机</div><div class="v">13015518521</div></div>
+        <div class="contact-item"><div class="k">邮箱</div><div class="v"><a href="mailto:524006454@qq.com">524006454@qq.com</a></div></div>
+        <div class="contact-item"><div class="k">所在地</div><div class="v">河南 · 郑州</div></div>
+      </div>
+    </div>
+    <div class="contact-card reveal">
+      <h4>💬 微信</h4>
+      <div class="qr-img-wrap">
+        <img src="wechat-qr.jpg" alt="微信二维码" loading="lazy">
+        <div class="qr-hint">扫描二维码添加微信<br>添加请备注来意</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>© 2025 陈嘉男 · 保留所有权利</footer>
+
+<!-- ═══════════ SCRIPTS ═══════════ -->
+<script>
+  // ── DARK MODE TOGGLE ──
+  (function() {
+    const html = document.documentElement;
+    const toggle = document.getElementById('themeToggle');
+    const saved = localStorage.getItem('theme');
+    const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+
+    if (saved === 'dark' || (!saved && prefersDark)) {
+      html.setAttribute('data-theme', 'dark');
+    }
+
+    toggle.addEventListener('click', () => {
+      const current = html.getAttribute('data-theme');
+      const next = current === 'dark' ? 'light' : 'dark';
+      html.setAttribute('data-theme', next);
+      localStorage.setItem('theme', next);
+    });
+
+    // Listen for system preference changes
+    window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (e) => {
+      if (!localStorage.getItem('theme')) {
+        html.setAttribute('data-theme', e.matches ? 'dark' : 'light');
+      }
+    });
+  })();
+
+  // ── MOBILE BOTTOM NAV ACTIVE STATE ──
+  (function() {
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('.mobile-nav a');
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => {
+            link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
+          });
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+
+    sections.forEach(s => observer.observe(s));
+  })();
+
+  // ── ANIMATE METRIC BARS ON SCROLL ──
+  (function() {
+    const bars = document.querySelectorAll('.metric-bar-wrap');
+    const barObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('in-view');
+        }
+      });
+    }, { threshold: 0.3 });
+    bars.forEach(b => barObserver.observe(b));
+  })();
+
+  // ── SMOOTH SCROLL FOR MOBILE NAV ──
+  document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+    anchor.addEventListener('click', function(e) {
+      e.preventDefault();
+      const target = document.querySelector(this.getAttribute('href'));
+      if (target) {
+        const navHeight = 58;
+        const top = target.getBoundingClientRect().top + window.pageYOffset - navHeight;
+        window.scrollTo({ top, behavior: 'smooth' });
+      }
+    });
+  });
+</script>
+
+</body>
+</html>
